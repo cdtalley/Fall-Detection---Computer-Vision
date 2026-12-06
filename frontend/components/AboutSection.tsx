@@ -38,7 +38,7 @@ export default function AboutSection() {
     {
       icon: Database,
       title: 'Multi-Dataset Training',
-      description: 'Trained on UP-Fall Detection, NTU RGB+D, and Kaggle datasets for robust performance across diverse scenarios.',
+      description: 'Trained on UP-Fall Detection, NTU RGB+D, and Kaggle datasets for consistent performance across varied scenarios.',
       color: 'healthcare'
     }
   ]

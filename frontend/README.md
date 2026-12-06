@@ -1,8 +1,8 @@
 # AI FallGuard Frontend Demo
 
-A cutting-edge Next.js frontend showcasing the AI-powered fall detection system with real-time camera integration, interactive analytics, and modern UI/UX design.
+A Next.js frontend for the fall detection system: live camera input, alert history and analytics charts.
 
-## 🚀 Features
+## Features
 
 ### Modern Technology Stack
 - **Next.js 14** with App Router
@@ -25,14 +25,14 @@ A cutting-edge Next.js frontend showcasing the AI-powered fall detection system 
 - **Alert History** - Real-time alert tracking and management
 - **Interactive Visualizations** - Responsive charts with dark theme
 
-### Cutting-Edge Design
+### Design
 - **Dark Theme** with gradient accents
 - **Smooth Animations** and micro-interactions
 - **Responsive Design** for all devices
 - **Particle Background** with animated connections
 - **Glass Morphism** effects and modern UI components
 
-## 🛠️ Installation
+## Installation
 
 1. **Navigate to the frontend directory:**
    ```bash
@@ -52,7 +52,7 @@ A cutting-edge Next.js frontend showcasing the AI-powered fall detection system 
 4. **Open your browser:**
    Navigate to [http://localhost:3000](http://localhost:3000)
 
-## 📱 Usage
+## Usage
 
 ### Live Demo
 1. Click "Start Camera" to begin the live demo
@@ -72,7 +72,7 @@ A cutting-edge Next.js frontend showcasing the AI-powered fall detection system 
 - Smooth scrolling between sections
 - Mobile-responsive navigation
 
-## 🎨 Design System
+## Design System
 
 ### Color Palette
 - **Primary**: Blue gradients (#0ea5e9 to #0284c7)
@@ -92,7 +92,7 @@ A cutting-edge Next.js frontend showcasing the AI-powered fall detection system 
 - **Charts**: Dark theme with custom styling
 - **Animations**: Framer Motion with spring physics
 
-## 🔧 Customization
+## Customization
 
 ### Styling
 - Modify `tailwind.config.js` for theme customization
@@ -109,7 +109,7 @@ A cutting-edge Next.js frontend showcasing the AI-powered fall detection system 
 - Customize chart types and configurations
 - Add new metrics and visualizations
 
-## 📊 Performance
+## Performance
 
 ### Optimization
 - **Next.js Image Optimization** for fast loading
@@ -122,7 +122,7 @@ A cutting-edge Next.js frontend showcasing the AI-powered fall detection system 
 - **Mobile**: iOS Safari, Chrome Mobile
 - **Progressive Enhancement** for older browsers
 
-## 🔒 Privacy & Security
+## Privacy & Security
 
 ### Camera Access
 - **Secure HTTPS** required for camera access
@@ -136,7 +136,7 @@ A cutting-edge Next.js frontend showcasing the AI-powered fall detection system 
 - **HIPAA Compliant** design principles
 - **Local Processing** - no data sent to servers
 
-## 🚀 Deployment
+## Deployment
 
 ### Vercel (Recommended)
 1. Connect your GitHub repository to Vercel
@@ -154,7 +154,7 @@ NEXT_PUBLIC_API_URL=your_api_url
 NEXT_PUBLIC_ANALYTICS_ID=your_analytics_id
 ```
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
@@ -162,11 +162,11 @@ NEXT_PUBLIC_ANALYTICS_ID=your_analytics_id
 4. Add tests if applicable
 5. Submit a pull request
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🆘 Support
+## Support
 
 For support and questions:
 - **Email**: contact@aifallguard.com
@@ -175,4 +175,3 @@ For support and questions:
 
 ---
 
-**Built with ❤️ for healthcare innovation and privacy protection** 

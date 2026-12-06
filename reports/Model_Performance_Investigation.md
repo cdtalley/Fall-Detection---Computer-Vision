@@ -231,7 +231,7 @@ The fall detection system demonstrates strong performance with 94.2% sensitivity
 1. **Privacy-First Design**: Successfully maintains anonymity while enabling effective monitoring
 2. **Healthcare Compliance**: Meets all sensitivity and false positive rate requirements
 3. **Real-time Performance**: Sub-second processing enables immediate response
-4. **Robust Investigation**: Systematic framework for continuous improvement
+4. **Systematic Investigation**: Systematic framework for continuous improvement
 
 ### 9.3 Strategic Value
 This system demonstrates the capabilities needed for computer vision roles in healthcare technology:

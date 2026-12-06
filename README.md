@@ -2,7 +2,7 @@
 
 A computer vision system that detects high-risk movements and potential falls while preserving privacy through pose estimation (skeleton tracking). Pipeline: pose estimation, feature extraction, LSTM/CNN classification and a live alert dashboard, built for healthcare monitoring.
 
-## 🎯 Design goals
+## Design goals
 
 The system uses pose estimation to create anonymous skeleton views while still enabling effective monitoring:
 
@@ -12,7 +12,7 @@ The system uses pose estimation to create anonymous skeleton views while still e
 - **Model Investigation Framework**: Systematic analysis of failure cases and performance degradation
 - **Monitoring**: dashboard and alert system
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 Video Input → Pose Estimation → Feature Extraction → ML Classification → Alert System
@@ -21,7 +21,7 @@ Video Input → Pose Estimation → Feature Extraction → ML Classification →
   Capture      Skeleton         Analysis         Model         Dashboard
 ```
 
-## 🚀 Key Features
+## Key Features
 
 ### 1. Privacy-First Design
 - **No facial recognition**: Only movement patterns analyzed
@@ -43,7 +43,7 @@ Video Input → Pose Estimation → Feature Extraction → ML Classification →
 - **Performance drift detection**: Monitors model degradation over time
 - **A/B testing framework**: Compares model versions and configurations
 
-## 📊 Performance Metrics
+## Performance Metrics
 
 | Metric | Value | Healthcare Impact |
 |--------|-------|-------------------|
@@ -53,7 +53,7 @@ Video Input → Pose Estimation → Feature Extraction → ML Classification →
 | F1-Score | 91.5% | Overall performance |
 | Processing Latency | <500ms | Real-time response |
 
-## 🛠️ Technical Stack
+## Technical Stack
 
 - **Computer Vision**: OpenCV, MediaPipe
 - **Machine Learning**: TensorFlow, Scikit-learn
@@ -62,7 +62,7 @@ Video Input → Pose Estimation → Feature Extraction → ML Classification →
 - **Data Analysis**: Pandas, NumPy
 - **Visualization**: Matplotlib, Seaborn
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 fall-risk-detection-cv/
@@ -85,7 +85,7 @@ fall-risk-detection-cv/
     └── Model_Performance_Investigation.md  # Detailed analysis report
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 ```bash
@@ -105,7 +105,7 @@ streamlit run realtime_fall_detection.py
 python src/model_training.py --data_path ./data --epochs 100
 ```
 
-## 📈 Model Investigation Results
+## Model Investigation Results
 
 ### Key Findings
 1. **Lighting Sensitivity**: Model performance degrades 15% in low-light conditions
@@ -119,7 +119,7 @@ python src/model_training.py --data_path ./data --epochs 100
 - Develop velocity-based fall signatures
 - Create movement pattern whitelist for common activities
 
-## 🏥 Healthcare Application Considerations
+## Healthcare Application Considerations
 
 ### Privacy Compliance
 - **HIPAA Compatible**: No identifiable information processed or stored
@@ -136,7 +136,7 @@ python src/model_training.py --data_path ./data --epochs 100
 - **Uptime**: 99.9% availability for continuous monitoring
 - **Accuracy**: >90% sensitivity for fall detection
 
-## 🔬 Technical Deep Dive
+## Technical Deep Dive
 
 ### Pose Estimation Pipeline
 ```python
@@ -167,14 +167,14 @@ def evaluate_healthcare_model(y_true, y_pred):
     return healthcare_optimization_metrics(sensitivity, alert_fatigue_score)
 ```
 
-## 🎯 Future Enhancements
+## Future Enhancements
 
 1. **Multi-Camera Fusion**: Combine multiple viewpoints for better accuracy
 2. **Edge Computing**: Deploy models on edge devices for reduced latency
 3. **Federated Learning**: Train models across multiple facilities while preserving privacy
 4. **Predictive Analytics**: Identify fall risk patterns before incidents occur
 
-## 📞 Contact & Collaboration
+## Contact & Collaboration
 
 Areas covered: privacy-preserving computer vision, model failure analysis, and real-time healthcare monitoring.
 
@@ -182,4 +182,3 @@ Contact: [linkedin.com/in/drake-talley](https://www.linkedin.com/in/drake-talley
 
 ---
 
-*Built with ❤️ for healthcare innovation and privacy protection* 
