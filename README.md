@@ -1,16 +1,16 @@
 # Privacy-Preserving Fall Risk Detection System
 
-A computer vision system that detects high-risk movements and potential falls while preserving privacy through pose estimation (skeleton tracking). This project demonstrates capabilities in building and maintaining production-ready computer vision systems for healthcare applications.
+A computer vision system that detects high-risk movements and potential falls while preserving privacy through pose estimation (skeleton tracking). Pipeline: pose estimation, feature extraction, LSTM/CNN classification and a live alert dashboard, built for healthcare monitoring.
 
-## 🎯 Why This Project is Perfect for Inspiren
+## 🎯 Design goals
 
-This system mirrors the privacy-first approach of AUGi, using pose estimation to create anonymous skeleton views while enabling effective monitoring. It demonstrates:
+The system uses pose estimation to create anonymous skeleton views while still enabling effective monitoring:
 
 - **Privacy-Preserving Architecture**: Uses MediaPipe pose estimation to convert video to anonymous keypoints
 - **Real-time Processing**: Processes video streams with sub-second latency
 - **Healthcare-Focused ML**: Optimized for sensitivity over specificity to prevent missed falls
 - **Model Investigation Framework**: Systematic analysis of failure cases and performance degradation
-- **Production-Ready Deployment**: Complete monitoring dashboard and alert system
+- **Monitoring**: dashboard and alert system
 
 ## 🏗️ System Architecture
 
@@ -89,8 +89,8 @@ fall-risk-detection-cv/
 
 ### Installation
 ```bash
-git clone <repository-url>
-cd fall-risk-detection-cv
+git clone https://github.com/cdtalley/Fall-Detection---Computer-Vision.git
+cd Fall-Detection---Computer-Vision
 pip install -r requirements.txt
 ```
 
@@ -176,13 +176,9 @@ def evaluate_healthcare_model(y_true, y_pred):
 
 ## 📞 Contact & Collaboration
 
-This project demonstrates my capabilities in:
-- Building privacy-preserving computer vision systems
-- Investigating and optimizing ML model performance
-- Deploying real-time healthcare monitoring solutions
-- Understanding the unique challenges of healthcare AI applications
+Areas covered: privacy-preserving computer vision, model failure analysis, and real-time healthcare monitoring.
 
-Perfect for roles requiring expertise in computer vision, model investigation, and healthcare technology deployment.
+Contact: [linkedin.com/in/drake-talley](https://www.linkedin.com/in/drake-talley)
 
 ---
 
