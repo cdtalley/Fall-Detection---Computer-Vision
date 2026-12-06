@@ -346,3 +346,15 @@ checkpoints/
 .Trashes
 ehthumbs.db
 Thumbs.db 
+
+# Secrets and local env
+.env.*
+*.pem
+*.key
+# Python
+.ruff_cache/
+# Local data dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
