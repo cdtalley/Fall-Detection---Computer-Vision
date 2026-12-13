@@ -1,5 +1,28 @@
 # Privacy-Preserving Fall Risk Detection System
 
+## In plain language
+
+This is a privacy-preserving fall-risk sketch: pose landmarks instead of raw video, so the stored view is a skeleton rather than a face. The CI test checks the dependency file. It does not report a detection rate.
+
+Who it is for: reviewers of Drake Talley's computer-vision project from the independent period on his CV.
+
+How it works:
+
+1. A camera frame is reduced to pose landmarks.
+2. Rules look for a high-risk posture.
+3. A dashboard can show the skeleton view.
+
+Quickstart:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest
+pytest tests/test_requirements.py -q
+```
+
+The notebooks need the heavier packages in `requirements.txt` (OpenCV, MediaPipe, TensorFlow). Limits: no clinical claim and no measured fall-detection rate in this repository.
+
+
 A computer vision system that detects high-risk movements and potential falls while preserving privacy through pose estimation (skeleton tracking). Pipeline: pose estimation, feature extraction, LSTM/CNN classification and a live alert dashboard, built for healthcare monitoring.
 
 ## Design goals
