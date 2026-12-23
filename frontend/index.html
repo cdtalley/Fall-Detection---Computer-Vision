@@ -43,21 +43,21 @@
                     <br>Fall Detection System
                 </h1>
                 <p class="hero-subtitle">
-                    Revolutionary privacy-preserving computer vision technology for healthcare.
-                    Real-time monitoring with 94.2% accuracy and sub-second response times.
+                    Privacy-preserving computer vision for fall-risk monitoring:
+                    pose landmarks instead of faces, with a live demo path for healthcare-oriented review.
                 </p>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <div class="stat-number">94.2%</div>
-                        <div class="stat-label">Sensitivity</div>
+                        <div class="stat-number">Pose</div>
+                        <div class="stat-label">Skeleton keypoints</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">&lt;500ms</div>
-                        <div class="stat-label">Response Time</div>
+                        <div class="stat-number">Live</div>
+                        <div class="stat-label">Capture pipeline</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">Privacy Safe</div>
+                        <div class="stat-number">Private</div>
+                        <div class="stat-label">No face path</div>
                     </div>
                 </div>
                 <div class="hero-actions">
@@ -197,7 +197,7 @@
                             </div>
                             <div class="feature-item">
                                 <i class="fas fa-shield-alt"></i>
-                                <span>HIPAA Compliant</span>
+                                <span>Pose-only path</span>
                             </div>
                             <div class="feature-item">
                                 <i class="fas fa-bone"></i>
@@ -205,7 +205,7 @@
                             </div>
                             <div class="feature-item">
                                 <i class="fas fa-lock"></i>
-                                <span>Data Encrypted</span>
+                                <span>No face storage</span>
                             </div>
                         </div>
                     </div>
@@ -218,27 +218,27 @@
     <section id="analytics" class="analytics-section">
         <div class="container">
             <div class="section-header">
-                <h2>Performance Analytics</h2>
-                <p>Real-time system performance and healthcare compliance metrics</p>
+                <h2>Monitoring Dashboard Layout</h2>
+                <p>Illustrative panels for the static HTML demo—not measured detection-rate results</p>
             </div>
             
             <div class="analytics-grid">
                 <div class="analytics-card">
-                    <h3>Detection Accuracy</h3>
+                    <h3>Sample Score Series</h3>
                     <div class="chart-container">
                         <canvas id="accuracyChart"></canvas>
                     </div>
                 </div>
                 
                 <div class="analytics-card">
-                    <h3>Response Time</h3>
+                    <h3>Sample Latency Series</h3>
                     <div class="chart-container">
                         <canvas id="responseChart"></canvas>
                     </div>
                 </div>
                 
                 <div class="analytics-card">
-                    <h3>Healthcare Compliance</h3>
+                    <h3>Monitoring Focus</h3>
                     <div class="compliance-grid">
                         <div class="compliance-item">
                             <div class="compliance-icon success">
@@ -246,7 +246,7 @@
                             </div>
                             <div class="compliance-content">
                                 <div class="compliance-label">Sensitivity</div>
-                                <div class="compliance-value">94.2%</div>
+                                <div class="compliance-value">Design goal</div>
                             </div>
                         </div>
                         <div class="compliance-item">
@@ -254,8 +254,8 @@
                                 <i class="fas fa-check"></i>
                             </div>
                             <div class="compliance-content">
-                                <div class="compliance-label">False Positive Rate</div>
-                                <div class="compliance-value">8.7%</div>
+                                <div class="compliance-label">False alarms</div>
+                                <div class="compliance-value">Track on eval set</div>
                             </div>
                         </div>
                         <div class="compliance-item">
@@ -263,8 +263,8 @@
                                 <i class="fas fa-check"></i>
                             </div>
                             <div class="compliance-content">
-                                <div class="compliance-label">Response Time</div>
-                                <div class="compliance-value">&lt;500ms</div>
+                                <div class="compliance-label">Latency</div>
+                                <div class="compliance-value">Measure on hardware</div>
                             </div>
                         </div>
                         <div class="compliance-item">
@@ -272,8 +272,8 @@
                                 <i class="fas fa-check"></i>
                             </div>
                             <div class="compliance-content">
-                                <div class="compliance-label">Privacy Protection</div>
-                                <div class="compliance-value">100%</div>
+                                <div class="compliance-label">Privacy</div>
+                                <div class="compliance-value">Pose-only path</div>
                             </div>
                         </div>
                     </div>
@@ -321,8 +321,8 @@
                     <div class="about-icon">
                         <i class="fas fa-brain"></i>
                     </div>
-                    <h3>AI-Powered Detection</h3>
-                    <p>Advanced machine learning models using LSTM and CNN architectures for accurate fall detection with 94.2% sensitivity.</p>
+                    <h3>ML Detection Helpers</h3>
+                    <p>LSTM and CNN helpers classify risk from pose-derived features. Evaluate sensitivity and related scores on your labeled data.</p>
                 </div>
                 
                 <div class="about-card">
@@ -330,7 +330,7 @@
                         <i class="fas fa-user-shield"></i>
                     </div>
                     <h3>Privacy-First Design</h3>
-                    <p>MediaPipe pose estimation creates anonymous skeleton views, ensuring no identifiable information is ever stored or processed.</p>
+                    <p>MediaPipe pose estimation creates anonymous skeleton views so monitoring can avoid storing faces.</p>
                 </div>
                 
                 <div class="about-card">
@@ -338,15 +338,15 @@
                         <i class="fas fa-bolt"></i>
                     </div>
                     <h3>Real-time Processing</h3>
-                    <p>Sub-second latency ensures immediate response to potential falls, meeting healthcare industry requirements for rapid intervention.</p>
+                    <p>Live capture path through pose estimation and classification helpers aimed at near-real-time alerts.</p>
                 </div>
                 
                 <div class="about-card">
                     <div class="about-icon">
                         <i class="fas fa-hospital"></i>
                     </div>
-                    <h3>Healthcare Optimized</h3>
-                    <p>Specifically designed for healthcare environments with HIPAA compliance, alert fatigue management, and clinical workflow integration.</p>
+                    <h3>Healthcare Oriented</h3>
+                    <p>Designed for care-monitoring demos with alert triage helpers and alert-fatigue considerations—not a certified compliance product.</p>
                 </div>
             </div>
         </div>
@@ -357,8 +357,8 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>AI FallGuard</h3>
-                    <p>Revolutionary privacy-preserving fall detection technology for healthcare facilities.</p>
+                    <h3>Privacy-Preserving Fall Detection</h3>
+                    <p>Pose-estimation fall-risk demo for healthcare-oriented computer vision review.</p>
                 </div>
                 <div class="footer-section">
                     <h4>Technology</h4>
@@ -370,32 +370,67 @@
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Healthcare</h4>
+                    <h4>Focus</h4>
                     <ul>
-                        <li>Fall Prevention</li>
-                        <li>Patient Safety</li>
-                        <li>HIPAA Compliance</li>
-                        <li>Clinical Integration</li>
+                        <li>Fall Risk Monitoring</li>
+                        <li>Pose-only Privacy</li>
+                        <li>Alert Triage Helpers</li>
+                        <li>Failure Investigation</li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Contact</h4>
+                    <h4>Links</h4>
                     <ul>
-                        <li>Demo Request</li>
-                        <li>Technical Support</li>
-                        <li>Healthcare Solutions</li>
-                        <li>Partnership</li>
+                        <li><a href="https://github.com/cdtalley/Fall-Detection---Computer-Vision">GitHub</a></li>
+                        <li><a href="https://github.com/cdtalley/Fall-Detection---Computer-Vision/issues">Issues</a></li>
+                        <li><a href="https://www.linkedin.com/in/drake-talley">LinkedIn</a></li>
+                        <li><a href="https://github.com/cdtalley/Fall-Detection---Computer-Vision/blob/main/LICENSE">License</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 AI FallGuard. All rights reserved. Built for healthcare innovation.</p>
+                <p>&copy; 2024 Drake Talley. Open source under the MIT License.</p>
             </div>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
+    <script>
+      // Illustrative UI-demo series only — not measured evaluation results.
+      document.addEventListener('DOMContentLoaded', function () {
+        const accuracyCanvas = document.getElementById('accuracyChart');
+        const responseCanvas = document.getElementById('responseChart');
+        if (accuracyCanvas && window.Chart) {
+          new Chart(accuracyCanvas, {
+            type: 'line',
+            data: {
+              labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'],
+              datasets: [{
+                label: 'Sample series (UI demo)',
+                data: [0.72, 0.74, 0.73, 0.76, 0.75, 0.77],
+                borderColor: 'rgb(34, 197, 94)',
+                tension: 0.3
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+          });
+        }
+        if (responseCanvas && window.Chart) {
+          new Chart(responseCanvas, {
+            type: 'bar',
+            data: {
+              labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              datasets: [{
+                label: 'Sample latency (ms, UI demo)',
+                data: [320, 280, 250, 300, 240, 220, 260],
+                backgroundColor: 'rgba(59, 130, 246, 0.8)'
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+          });
+        }
+      });
+    </script>
 </body>
 </html> 

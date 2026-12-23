@@ -1,37 +1,14 @@
 # Privacy-Preserving Fall Risk Detection System
 
-## In plain language
-
-This is a privacy-preserving fall-risk sketch: pose landmarks instead of raw video, so the stored view is a skeleton rather than a face. The CI test checks the dependency file. It does not report a detection rate.
-
-Who it is for: reviewers of Drake Talley's computer-vision project from the independent period on his CV.
-
-How it works:
-
-1. A camera frame is reduced to pose landmarks.
-2. Rules look for a high-risk posture.
-3. A dashboard can show the skeleton view.
-
-Quickstart:
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install pytest
-pytest tests/test_requirements.py -q
-```
-
-The notebooks need the heavier packages in `requirements.txt` (OpenCV, MediaPipe, TensorFlow). Limits: no clinical claim and no measured fall-detection rate in this repository.
-
-
-A computer vision system that detects high-risk movements and potential falls while preserving privacy through pose estimation (skeleton tracking). Pipeline: pose estimation, feature extraction, LSTM/CNN classification and a live alert dashboard, built for healthcare monitoring.
+This project detects high-risk postures and potential falls from camera video while keeping the stored view anonymous: each frame is reduced to pose landmarks (a skeleton), not a face or raw video. From those keypoints, feature extraction and LSTM/CNN classifiers score risk, and a Streamlit dashboard can show the skeleton feed and alerts. The repo ships the CV/ML pipeline, analysis helpers, and demos; CI checks dependency hygiene and does not publish a measured fall-detection rate. Research and demonstration software—not a clinical product.
 
 ## Design goals
 
 The system uses pose estimation to create anonymous skeleton views while still enabling effective monitoring:
 
 - **Privacy-Preserving Architecture**: Uses MediaPipe pose estimation to convert video to anonymous keypoints
-- **Real-time Processing**: Processes video streams with sub-second latency
-- **Healthcare-Focused ML**: Optimized for sensitivity over specificity to prevent missed falls
+- **Real-time Processing**: Processes video streams with sub-second latency targets
+- **Healthcare-Focused ML**: Optimized for sensitivity over specificity to reduce missed falls
 - **Model Investigation Framework**: Systematic analysis of failure cases and performance degradation
 - **Monitoring**: dashboard and alert system
 
@@ -57,24 +34,18 @@ Video Input → Pose Estimation → Feature Extraction → ML Classification →
 - **Environmental robustness**: Handles varying lighting and occlusion conditions
 
 ### 3. Real-time Performance
-- **Sub-second processing**: Meets healthcare response time requirements
+- **Low-latency processing**: Designed for near-real-time healthcare response
 - **Live monitoring**: Real-time dashboard with performance metrics
 - **Alert system**: Immediate notification of high-risk movements
 
 ### 4. Model Investigation Capabilities
 - **Failure case analysis**: Systematic investigation of misclassifications
 - **Performance drift detection**: Monitors model degradation over time
-- **A/B testing framework**: Compares model versions and configurations
+- **Model comparison helpers**: Compare model versions and configurations in analysis code
 
-## Performance Metrics
+## Evaluation
 
-| Metric | Value | Healthcare Impact |
-|--------|-------|-------------------|
-| Sensitivity (Recall) | 94.2% | Critical - don't miss real falls |
-| Specificity | 87.3% | Important - reduce false alarms |
-| Precision | 89.1% | Balance alert fatigue |
-| F1-Score | 91.5% | Overall performance |
-| Processing Latency | <500ms | Real-time response |
+This repository does **not** include evaluated detection-rate metrics on a held-out clinical dataset. Use `src/performance_analysis.py` (and your own labeled data) to compute sensitivity, specificity, and related scores. Do not treat demo UI numbers as measured results.
 
 ## Technical Stack
 
@@ -82,40 +53,57 @@ Video Input → Pose Estimation → Feature Extraction → ML Classification →
 - **Machine Learning**: TensorFlow, Scikit-learn
 - **Real-time Processing**: OpenCV video capture
 - **Dashboard**: Streamlit
+- **Frontend demo**: Next.js (optional)
 - **Data Analysis**: Pandas, NumPy
 - **Visualization**: Matplotlib, Seaborn
 
 ## Project Structure
 
 ```
-fall-risk-detection-cv/
-├── README.md                           # This file
-├── requirements.txt                    # Python dependencies
+Fall-Detection---Computer-Vision/
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── quick_start.py
+├── .github/workflows/ci.yml
+├── tests/
+│   └── test_requirements.py
 ├── notebooks/
-│   └── Fall_Risk_Detection_Analysis.ipynb  # Model development & analysis
+│   └── Fall_Risk_Detection_Analysis.ipynb
 ├── src/
-│   ├── data_processing.py             # Video processing & pose extraction
-│   ├── model_training.py              # ML model training pipeline
-│   ├── realtime_inference.py          # Real-time prediction engine
-│   └── performance_analysis.py        # Model investigation framework
+│   ├── data_processing.py
+│   ├── model_training.py
+│   ├── realtime_inference.py
+│   ├── performance_analysis.py
+│   ├── dataset_integration.py
+│   ├── demo_processor.py
+│   └── create_demo_video.py
 ├── streamlit_app/
-│   └── realtime_fall_detection.py     # Live monitoring dashboard
-├── data/
-│   └── sample_videos/                 # Test videos for demonstration
-├── models/
-│   └── trained_models/                # Saved model weights
-└── reports/
-    └── Model_Performance_Investigation.md  # Detailed analysis report
+│   └── realtime_fall_detection.py
+├── frontend/                           # Next.js demo UI
+├── reports/
+│   └── Model_Performance_Investigation.md
+├── data/                               # optional local datasets (not shipped)
+└── models/                             # optional trained weights (not shipped)
 ```
 
 ## Quick Start
 
-### Installation
+### Minimal CI check
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest
+pytest tests/test_requirements.py -q
+```
+
+### Full installation
 ```bash
 git clone https://github.com/cdtalley/Fall-Detection---Computer-Vision.git
 cd Fall-Detection---Computer-Vision
 pip install -r requirements.txt
 ```
+
+Notebooks and the Streamlit/OpenCV stack need the packages in `requirements.txt` (OpenCV, MediaPipe, TensorFlow, and related deps).
 
 ### Run Real-time Demo
 ```bash
@@ -128,36 +116,33 @@ streamlit run realtime_fall_detection.py
 python src/model_training.py --data_path ./data --epochs 100
 ```
 
-## Model Investigation Results
+## Model Investigation
 
-### Key Findings
-1. **Lighting Sensitivity**: Model performance degrades 15% in low-light conditions
-2. **Occlusion Handling**: Partial body occlusion reduces accuracy by 8%
-3. **Temporal Patterns**: Falls show distinct velocity and acceleration signatures
-4. **False Positive Analysis**: 60% of false alarms occur during rapid normal movements
+`src/performance_analysis.py` and `reports/Model_Performance_Investigation.md` describe how to investigate failure modes (lighting, occlusion, rapid motion) and what to prioritize next. Qualitative focus areas from that framework:
 
-### Recommendations
-- Implement adaptive lighting compensation
-- Add multi-view processing for occlusion handling
-- Develop velocity-based fall signatures
-- Create movement pattern whitelist for common activities
+- Lighting sensitivity for pose estimation
+- Partial-body occlusion
+- Temporal velocity/acceleration signatures of falls
+- False positives during rapid normal movement
+
+Recommendations that follow from that analysis include adaptive lighting handling, multi-view or occlusion-aware processing, velocity-based fall signatures, and activity-pattern filtering for common non-fall motions.
 
 ## Healthcare Application Considerations
 
-### Privacy Compliance
-- **HIPAA Compatible**: No identifiable information processed or stored
-- **Data Minimization**: Only essential movement data retained
-- **Audit Trail**: Complete logging of system decisions and alerts
+### Privacy design
+- **Pose-only processing**: Prefer skeleton keypoints over identifiable imagery
+- **Data minimization**: Retain only essential movement features when logging
+- **Audit trail**: Log system decisions and alerts for review
 
-### Clinical Integration
-- **Alert Triage**: Prioritized notification system based on risk level
-- **Staff Workflow**: Integration with existing care protocols
-- **False Alarm Management**: Smart filtering to reduce alert fatigue
+### Clinical integration (design intent)
+- **Alert triage**: Prioritized notification by risk level
+- **Staff workflow**: Fit existing care protocols where possible
+- **False-alarm management**: Filtering to reduce alert fatigue
 
-### Performance Requirements
-- **Response Time**: <90 seconds for critical alerts
-- **Uptime**: 99.9% availability for continuous monitoring
-- **Accuracy**: >90% sensitivity for fall detection
+### Performance targets (design goals, not measured results here)
+- Fast response for critical alerts
+- Continuous monitoring availability
+- High sensitivity prioritized over specificity
 
 ## Technical Deep Dive
 
@@ -192,10 +177,10 @@ def evaluate_healthcare_model(y_true, y_pred):
 
 ## Future Enhancements
 
-1. **Multi-Camera Fusion**: Combine multiple viewpoints for better accuracy
+1. **Multi-Camera Fusion**: Combine multiple viewpoints for better coverage under occlusion
 2. **Edge Computing**: Deploy models on edge devices for reduced latency
-3. **Federated Learning**: Train models across multiple facilities while preserving privacy
-4. **Predictive Analytics**: Identify fall risk patterns before incidents occur
+3. **Federated Learning**: Train across facilities while preserving privacy
+4. **Predictive Analytics**: Identify fall-risk patterns before incidents occur
 
 ## Contact & Collaboration
 
@@ -203,5 +188,6 @@ Areas covered: privacy-preserving computer vision, model failure analysis, and r
 
 Contact: [linkedin.com/in/drake-talley](https://www.linkedin.com/in/drake-talley)
 
----
+## License
 
+MIT License. See [LICENSE](LICENSE).

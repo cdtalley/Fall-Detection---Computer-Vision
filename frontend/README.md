@@ -17,11 +17,11 @@ A Next.js frontend for the fall detection system: live camera input, alert histo
 - **Privacy-Preserving Visualization** - Skeleton overlay without facial recognition
 - **Live Metrics Dashboard** - FPS, latency, confidence, and pose status
 - **Detection Status Indicators** - Real-time status updates (Normal, Risk, Fall)
-- **Privacy Features Showcase** - HIPAA compliance and data protection
+- **Privacy Features Showcase** - Pose-only visualization and data-minimization messaging
 
 ### Advanced Analytics
-- **Performance Charts** - Detection accuracy and response time trends
-- **Healthcare Compliance Metrics** - Sensitivity, specificity, and compliance indicators
+- **Performance Charts** - Illustrative score/latency series for UI layout
+- **Monitoring Focus Panels** - Design-goal panels for sensitivity priority and alert review
 - **Alert History** - Real-time alert tracking and management
 - **Interactive Visualizations** - Responsive charts with dark theme
 
@@ -133,7 +133,7 @@ A Next.js frontend for the fall detection system: live camera input, alert histo
 ### Data Protection
 - **No Personal Data** collected or stored
 - **Anonymous Processing** - only movement patterns
-- **HIPAA Compliant** design principles
+- **Pose-only design principles** (not a certified compliance product)
 - **Local Processing** - no data sent to servers
 
 ## Deployment
@@ -164,14 +164,11 @@ NEXT_PUBLIC_ANALYTICS_ID=your_analytics_id
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the root [LICENSE](../LICENSE) file for details.
 
 ## Support
 
-For support and questions:
-- **Email**: contact@aifallguard.com
-- **Documentation**: [docs.aifallguard.com](https://docs.aifallguard.com)
-- **Issues**: GitHub Issues page
+For support and questions, open an issue on the [GitHub repository](https://github.com/cdtalley/Fall-Detection---Computer-Vision/issues).
 
 ---
 

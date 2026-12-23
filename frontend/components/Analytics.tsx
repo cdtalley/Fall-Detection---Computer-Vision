@@ -1,8 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { BarChart, LineChart, PieChart, TrendingUp, CheckCircle, AlertTriangle, Clock, Shield } from 'lucide-react'
+import { TrendingUp, CheckCircle, AlertTriangle, Clock, Shield, Activity } from 'lucide-react'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -16,7 +15,7 @@ import {
   Legend,
   Filler,
 } from 'chart.js'
-import { Line, Bar, Doughnut } from 'react-chartjs-2'
+import { Line, Bar } from 'react-chartjs-2'
 
 ChartJS.register(
   CategoryScale,
@@ -32,54 +31,33 @@ ChartJS.register(
 )
 
 export default function Analytics() {
-  const [accuracyData, setAccuracyData] = useState({
-    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+  // Placeholder series for layout/demo only — not measured evaluation results.
+  const accuracyData = {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
     datasets: [
       {
-        label: 'Detection Accuracy',
-        data: [89, 91, 93, 92, 94, 94.2],
+        label: 'Sample series (UI demo)',
+        data: [0.72, 0.74, 0.73, 0.76, 0.75, 0.77],
         borderColor: 'rgb(34, 197, 94)',
         backgroundColor: 'rgba(34, 197, 94, 0.1)',
         fill: true,
         tension: 0.4,
       },
     ],
-  })
+  }
 
-  const [responseTimeData, setResponseTimeData] = useState({
+  const responseTimeData = {
     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     datasets: [
       {
-        label: 'Average Response Time (ms)',
-        data: [320, 280, 250, 300, 240, 220, 247],
+        label: 'Sample latency (ms, UI demo)',
+        data: [320, 280, 250, 300, 240, 220, 260],
         backgroundColor: 'rgba(59, 130, 246, 0.8)',
         borderColor: 'rgb(59, 130, 246)',
         borderWidth: 2,
       },
     ],
-  })
-
-  const [complianceData, setComplianceData] = useState({
-    labels: ['Sensitivity', 'Specificity', 'Precision', 'F1-Score'],
-    datasets: [
-      {
-        data: [94.2, 87.3, 89.1, 91.5],
-        backgroundColor: [
-          'rgba(34, 197, 94, 0.8)',
-          'rgba(59, 130, 246, 0.8)',
-          'rgba(245, 158, 11, 0.8)',
-          'rgba(168, 85, 247, 0.8)',
-        ],
-        borderColor: [
-          'rgb(34, 197, 94)',
-          'rgb(59, 130, 246)',
-          'rgb(245, 158, 11)',
-          'rgb(168, 85, 247)',
-        ],
-        borderWidth: 2,
-      },
-    ],
-  })
+  }
 
   const chartOptions = {
     responsive: true,
@@ -111,40 +89,34 @@ export default function Analytics() {
     },
   }
 
-  const complianceItems = [
+  const focusAreas = [
     {
-      label: 'Sensitivity',
-      value: '94.2%',
-      status: 'success',
-      description: 'Critical - don\'t miss real falls',
+      label: 'Sensitivity priority',
+      value: 'Design goal',
+      description: 'Prefer catching falls over minimizing every false alarm',
     },
     {
-      label: 'False Positive Rate',
-      value: '8.7%',
-      status: 'success',
-      description: 'Below 10% threshold',
+      label: 'Alert filtering',
+      value: 'Design goal',
+      description: 'Cooldown and triage helpers to limit alert fatigue',
     },
     {
-      label: 'Response Time',
-      value: '<500ms',
-      status: 'success',
-      description: 'Real-time response',
+      label: 'Latency path',
+      value: 'Live pipeline',
+      description: 'OpenCV capture → pose → classify → dashboard',
     },
     {
-      label: 'Privacy Protection',
-      value: '100%',
-      status: 'success',
-      description: 'Pose estimation only',
+      label: 'Privacy mode',
+      value: 'Pose-only',
+      description: 'Skeleton keypoints; no facial recognition path',
     },
   ]
 
   const alertHistory = [
-    { time: '2:34 PM', type: 'Normal Activity', confidence: '98%', status: 'normal' },
-    { time: '2:31 PM', type: 'High Risk Movement', confidence: '87%', status: 'risk' },
-    { time: '2:28 PM', type: 'Normal Activity', confidence: '95%', status: 'normal' },
-    { time: '2:25 PM', type: 'Fall Detected', confidence: '92%', status: 'fall' },
-    { time: '2:22 PM', type: 'Normal Activity', confidence: '97%', status: 'normal' },
-    { time: '2:19 PM', type: 'High Risk Movement', confidence: '89%', status: 'risk' },
+    { time: 'Demo', type: 'Normal Activity', detail: 'UI sample', status: 'normal' },
+    { time: 'Demo', type: 'High Risk Movement', detail: 'UI sample', status: 'risk' },
+    { time: 'Demo', type: 'Normal Activity', detail: 'UI sample', status: 'normal' },
+    { time: 'Demo', type: 'Fall Detected', detail: 'UI sample', status: 'fall' },
   ]
 
   return (
@@ -157,7 +129,7 @@ export default function Analytics() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            Performance Analytics
+            Monitoring Dashboard Layout
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -165,12 +137,13 @@ export default function Analytics() {
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            Real-time system performance and healthcare compliance metrics
+            Illustrative charts and panels for the demo UI. They are not evaluated
+            detection-rate results from this repository—run{' '}
+            <code className="text-primary-300">src/performance_analysis.py</code> on your labeled data for real metrics.
           </motion.p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
-          {/* Detection Accuracy Chart */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -181,7 +154,7 @@ export default function Analytics() {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-semibold flex items-center">
                 <TrendingUp className="w-5 h-5 mr-2 text-primary-400" />
-                Detection Accuracy
+                Sample Score Series
               </h3>
             </div>
             <div className="chart-container">
@@ -189,7 +162,6 @@ export default function Analytics() {
             </div>
           </motion.div>
 
-          {/* Response Time Chart */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -200,7 +172,7 @@ export default function Analytics() {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-semibold flex items-center">
                 <Clock className="w-5 h-5 mr-2 text-primary-400" />
-                Response Time
+                Sample Latency Series
               </h3>
             </div>
             <div className="chart-container">
@@ -208,7 +180,6 @@ export default function Analytics() {
             </div>
           </motion.div>
 
-          {/* Healthcare Compliance */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -219,11 +190,11 @@ export default function Analytics() {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-semibold flex items-center">
                 <Shield className="w-5 h-5 mr-2 text-primary-400" />
-                Healthcare Compliance
+                Monitoring Focus
               </h3>
             </div>
             <div className="compliance-grid">
-              {complianceItems.map((item, index) => (
+              {focusAreas.map((item, index) => (
                 <motion.div
                   key={item.label}
                   initial={{ opacity: 0, x: 20 }}
@@ -245,7 +216,6 @@ export default function Analytics() {
             </div>
           </motion.div>
 
-          {/* Alert History */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -256,7 +226,7 @@ export default function Analytics() {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-semibold flex items-center">
                 <AlertTriangle className="w-5 h-5 mr-2 text-primary-400" />
-                Alert History
+                Alert History (UI sample)
               </h3>
             </div>
             <div className="alert-history">
@@ -271,14 +241,13 @@ export default function Analytics() {
                 >
                   <div className="alert-time">{alert.time}</div>
                   <div className="alert-type">{alert.type}</div>
-                  <div className="alert-confidence">{alert.confidence}</div>
+                  <div className="alert-confidence">{alert.detail}</div>
                 </motion.div>
               ))}
             </div>
           </motion.div>
         </div>
 
-        {/* Performance Metrics Summary */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -287,23 +256,27 @@ export default function Analytics() {
           className="mt-12 grid md:grid-cols-4 gap-6"
         >
           <div className="card p-6 text-center">
-            <div className="text-3xl font-bold gradient-text mb-2">94.2%</div>
-            <div className="text-sm text-dark-400">Overall Accuracy</div>
+            <Activity className="w-8 h-8 text-primary-400 mx-auto mb-2" />
+            <div className="text-lg font-semibold mb-1">Pose keypoints</div>
+            <div className="text-sm text-dark-400">Anonymous skeleton view</div>
           </div>
           <div className="card p-6 text-center">
-            <div className="text-3xl font-bold gradient-text mb-2">&lt;500ms</div>
-            <div className="text-sm text-dark-400">Average Response</div>
+            <Clock className="w-8 h-8 text-primary-400 mx-auto mb-2" />
+            <div className="text-lg font-semibold mb-1">Live path</div>
+            <div className="text-sm text-dark-400">Capture → model → alert UI</div>
           </div>
           <div className="card p-6 text-center">
-            <div className="text-3xl font-bold gradient-text mb-2">99.9%</div>
-            <div className="text-sm text-dark-400">System Uptime</div>
+            <TrendingUp className="w-8 h-8 text-primary-400 mx-auto mb-2" />
+            <div className="text-lg font-semibold mb-1">Eval tooling</div>
+            <div className="text-sm text-dark-400">Compute metrics on your data</div>
           </div>
           <div className="card p-6 text-center">
-            <div className="text-3xl font-bold gradient-text mb-2">100%</div>
-            <div className="text-sm text-dark-400">Privacy Safe</div>
+            <Shield className="w-8 h-8 text-primary-400 mx-auto mb-2" />
+            <div className="text-lg font-semibold mb-1">No face path</div>
+            <div className="text-sm text-dark-400">Movement patterns only</div>
           </div>
         </motion.div>
       </div>
     </section>
   )
-} 
+}

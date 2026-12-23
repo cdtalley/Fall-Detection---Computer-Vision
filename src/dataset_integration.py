@@ -41,8 +41,8 @@ class DatasetManager:
         self.datasets = {
             'up_fall': {
                 'name': 'UP-Fall Detection Dataset',
-                'url': 'https://archive.ics.uci.edu/ml/machine-learning-databases/00240/UCI%20HAR%20Dataset.zip',
-                'description': 'Real fall scenarios with depth camera data',
+                'url': 'https://sites.google.com/up.edu.mx/har-up/',
+                'description': 'Multimodal fall and daily-activity data (wearables, ambient, vision)',
                 'features': ['acceleration', 'gyroscope', 'depth_data'],
                 'classes': ['normal', 'fall']
             },

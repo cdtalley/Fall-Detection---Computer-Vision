@@ -5,7 +5,7 @@ Quick Start Script for Privacy-Preserving Fall Detection System
 This script demonstrates the complete fall detection pipeline and provides
 easy setup instructions for getting started with the system.
 
-Perfect for showcasing capabilities to Inspiren and other healthcare technology companies.
+Demonstrates the privacy-preserving fall-risk pipeline for local setup and review.
 """
 
 import sys
@@ -105,19 +105,18 @@ def show_capabilities():
         "🔒 Privacy-Preserving Design",
         "   - MediaPipe pose estimation (skeleton only)",
         "   - No facial recognition or identifying features",
-        "   - HIPAA-compliant data processing",
+        "   - Pose-only processing path (not a certified compliance product)",
         "",
-        "🏥 Healthcare-Optimized ML",
-        "   - 94.2% sensitivity (prevents missed falls)",
-        "   - 87.3% specificity (reduces false alarms)",
-        "   - Healthcare-specific evaluation metrics",
-        "   - Alert fatigue analysis and mitigation",
+        "🏥 Healthcare-Oriented ML",
+        "   - Evaluation helpers prioritize sensitivity",
+        "   - Specificity / false-alarm analysis utilities",
+        "   - Metrics computed on your labeled data (none shipped as claims)",
+        "   - Alert fatigue analysis helpers",
         "",
         "⚡ Real-time Processing",
-        "   - Sub-second latency (<500ms)",
-        "   - Live video processing",
-        "   - Immediate alert generation",
-        "   - Healthcare response time compliance",
+        "   - Live video capture path",
+        "   - Immediate alert helpers",
+        "   - Streamlit monitoring dashboard",
         "",
         "🔬 Model Investigation",
         "   - Systematic failure case analysis",
@@ -125,60 +124,20 @@ def show_capabilities():
         "   - Root cause analysis framework",
         "   - Continuous improvement recommendations",
         "",
-        "📊 Production Monitoring",
+        "📊 Monitoring",
         "   - Real-time performance dashboard",
-        "   - Healthcare compliance tracking",
-        "   - Alert management system",
-        "   - Performance drift detection",
+        "   - Alert management helpers",
+        "   - Drift / degradation investigation utilities",
         "",
-        "🚀 Deployment Ready",
-        "   - Complete training pipeline",
+        "🚀 Included Pipelines",
+        "   - Training helpers",
         "   - Real-time inference engine",
         "   - Streamlit monitoring dashboard",
-        "   - Healthcare integration protocols"
+        "   - Optional Next.js frontend demo"
     ]
     
     for capability in capabilities:
         print(capability)
-
-def show_inspiren_alignment():
-    """Show how this system aligns with Inspiren's AUGi system."""
-    print("\n🎯 PERFECT FOR INSPIREN AUGi SYSTEM")
-    print("=" * 50)
-    
-    alignments = [
-        "🔒 Privacy-First Approach",
-        "   - Mirrors AUGi's skeleton-based monitoring",
-        "   - No facial recognition or identifying features",
-        "   - Anonymous movement pattern analysis",
-        "",
-        "🏥 Healthcare Focus",
-        "   - Elderly care and fall prevention",
-        "   - Healthcare-specific optimizations",
-        "   - Clinical workflow integration",
-        "   - Compliance with healthcare regulations",
-        "",
-        "🔬 Model Investigation Expertise",
-        "   - Systematic CV model failure analysis",
-        "   - Performance optimization skills",
-        "   - Healthcare-specific evaluation",
-        "   - Continuous improvement frameworks",
-        "",
-        "⚡ Real-time Capabilities",
-        "   - Live video processing",
-        "   - Immediate alert generation",
-        "   - Sub-second response times",
-        "   - Production-ready deployment",
-        "",
-        "📊 Monitoring & Maintenance",
-        "   - Performance tracking dashboards",
-        "   - Healthcare compliance monitoring",
-        "   - Alert management systems",
-        "   - Continuous system optimization"
-    ]
-    
-    for alignment in alignments:
-        print(alignment)
 
 def show_usage_instructions():
     """Show how to use the system."""
@@ -218,32 +177,24 @@ def main():
         print("\n❌ Please install missing dependencies before continuing.")
         return
     
-    # Show capabilities
     show_capabilities()
-    
-    # Show Inspiren alignment
-    show_inspiren_alignment()
-    
-    # Demonstrate system
+
     if demonstrate_system():
-        print("\n🎉 SYSTEM READY FOR DEPLOYMENT!")
+        print("\n✅ Local demo path succeeded.")
         print("=" * 50)
-        print("This fall detection system demonstrates:")
-        print("✅ Privacy-preserving computer vision expertise")
-        print("✅ Healthcare-specific ML optimization")
-        print("✅ Systematic model investigation skills")
-        print("✅ Real-time deployment capabilities")
-        print("✅ Production monitoring and maintenance")
-        print("\nPerfect for computer vision roles in healthcare technology!")
+        print("This repository includes:")
+        print("✅ Privacy-preserving pose pipeline helpers")
+        print("✅ Healthcare-oriented evaluation utilities")
+        print("✅ Failure-case investigation helpers")
+        print("✅ Live inference and Streamlit dashboard entry points")
+        print("\nResearch/demo software—not a clinical product.")
     else:
         print("\n❌ System demonstration failed. Please check the setup.")
-    
-    # Show usage instructions
+
     show_usage_instructions()
-    
+
     print("\n" + "=" * 80)
     print("🏥 PRIVACY-PRESERVING FALL DETECTION SYSTEM")
-    print("   Ready for Inspiren and Healthcare Technology Roles!")
     print("=" * 80)
 
 if __name__ == "__main__":

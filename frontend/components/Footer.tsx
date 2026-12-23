@@ -1,35 +1,38 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Brain, Github, Linkedin, Mail, Code, Database, BookOpen } from 'lucide-react'
+import { Brain, Github, Linkedin, BookOpen, Code } from 'lucide-react'
+
+const REPO_URL = 'https://github.com/cdtalley/Fall-Detection---Computer-Vision'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/drake-talley'
+const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`
+const ISSUES_URL = `${REPO_URL}/issues`
 
 export default function Footer() {
   const sections = [
     {
       title: 'Project',
       items: [
-        { label: 'GitHub Repository', href: '#', icon: Github },
-        { label: 'Documentation', href: '#', icon: BookOpen },
-        { label: 'Dataset Download', href: '#', icon: Database },
-        { label: 'API Reference', href: '#', icon: Code },
+        { label: 'GitHub Repository', href: REPO_URL, icon: Github },
+        { label: 'README', href: `${REPO_URL}#readme`, icon: BookOpen },
+        { label: 'Open an Issue', href: ISSUES_URL, icon: Code },
+        { label: 'License (MIT)', href: LICENSE_URL, icon: BookOpen },
       ]
     },
     {
       title: 'Technology',
       items: [
-        { label: 'Computer Vision', href: '#', icon: Brain },
-        { label: 'Machine Learning', href: '#', icon: Brain },
-        { label: 'Privacy & Security', href: '#', icon: Brain },
-        { label: 'Real-time Processing', href: '#', icon: Brain },
+        { label: 'Computer Vision', href: `${REPO_URL}#technical-stack`, icon: Brain },
+        { label: 'Machine Learning', href: `${REPO_URL}#technical-stack`, icon: Brain },
+        { label: 'Privacy Design', href: `${REPO_URL}#key-features`, icon: Brain },
+        { label: 'Real-time Processing', href: `${REPO_URL}#system-architecture`, icon: Brain },
       ]
     },
     {
       title: 'Connect',
       items: [
-        { label: 'LinkedIn', href: '#', icon: Linkedin },
-        { label: 'Email', href: '#', icon: Mail },
-        { label: 'GitHub Profile', href: '#', icon: Github },
-        { label: 'Portfolio', href: '#', icon: Code },
+        { label: 'LinkedIn', href: LINKEDIN_URL, icon: Linkedin },
+        { label: 'GitHub Profile', href: 'https://github.com/cdtalley', icon: Github },
       ]
     }
   ]
@@ -37,9 +40,7 @@ export default function Footer() {
   return (
     <footer className="bg-dark-900 border-t border-dark-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Main Footer Content */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          {/* Project Info */}
           <div className="lg:col-span-1">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -52,38 +53,35 @@ export default function Footer() {
               <span className="text-xl font-bold gradient-text">Privacy-Preserving Fall Detection</span>
             </motion.div>
             <p className="text-dark-300 mb-4 leading-relaxed">
-              Advanced computer vision system demonstrating expertise in AI/ML, 
-              privacy-preserving design, and production-ready architecture for healthcare applications.
+              Pose-estimation fall-risk pipeline with privacy-first skeleton views,
+              ML classification helpers, and live monitoring demos.
             </p>
             <div className="flex space-x-4">
               <motion.a
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                href="#"
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-2 bg-dark-700 rounded-lg hover:bg-primary-500/20 transition-colors duration-200"
+                aria-label="GitHub repository"
               >
                 <Github className="w-5 h-5 text-dark-300 hover:text-primary-400" />
               </motion.a>
               <motion.a
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                href="#"
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-2 bg-dark-700 rounded-lg hover:bg-primary-500/20 transition-colors duration-200"
+                aria-label="LinkedIn profile"
               >
                 <Linkedin className="w-5 h-5 text-dark-300 hover:text-primary-400" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                href="#"
-                className="p-2 bg-dark-700 rounded-lg hover:bg-primary-500/20 transition-colors duration-200"
-              >
-                <Mail className="w-5 h-5 text-dark-300 hover:text-primary-400" />
               </motion.a>
             </div>
           </div>
 
-          {/* Footer Sections */}
           {sections.map((section, sectionIndex) => (
             <motion.div
               key={section.title}
@@ -104,6 +102,8 @@ export default function Footer() {
                   >
                     <a
                       href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex items-center space-x-2 text-dark-300 hover:text-primary-400 transition-colors duration-200"
                     >
                       {item.icon && <item.icon className="w-4 h-4" />}
@@ -116,7 +116,6 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bottom Bar */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -126,17 +125,24 @@ export default function Footer() {
         >
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-dark-400 text-sm mb-4 md:mb-0">
-              © 2024 Privacy-Preserving Fall Detection. Open source project for research and educational purposes.
+              © 2024 Drake Talley. Open source under the MIT License.
             </div>
             <div className="flex space-x-6 text-sm">
-              <a href="#" className="text-dark-400 hover:text-primary-400 transition-colors duration-200">
-                Privacy Policy
-              </a>
-              <a href="#" className="text-dark-400 hover:text-primary-400 transition-colors duration-200">
-                Terms of Use
-              </a>
-              <a href="#" className="text-dark-400 hover:text-primary-400 transition-colors duration-200">
+              <a
+                href={LICENSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-dark-400 hover:text-primary-400 transition-colors duration-200"
+              >
                 License
+              </a>
+              <a
+                href={ISSUES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-dark-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                Issues
               </a>
             </div>
           </div>
@@ -144,4 +150,4 @@ export default function Footer() {
       </div>
     </footer>
   )
-} 
+}

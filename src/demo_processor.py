@@ -278,10 +278,7 @@ def create_demo_video_data():
                     {'time': 20, 'status': 'normal', 'description': 'Recovery and assistance'},
                 ],
                 'metrics': {
-                    'accuracy': 94.2,
-                    'sensitivity': 96.8,
-                    'specificity': 91.5,
-                    'response_time': 0.8
+                    'note': 'UI demo scenario only — not evaluated detection rates',
                 }
             },
             {
@@ -296,10 +293,7 @@ def create_demo_video_data():
                     {'time': 40, 'status': 'normal', 'description': 'Emergency response'},
                 ],
                 'metrics': {
-                    'accuracy': 92.1,
-                    'sensitivity': 94.3,
-                    'specificity': 89.7,
-                    'response_time': 1.2
+                    'note': 'UI demo scenario only — not evaluated detection rates',
                 }
             }
         ]
