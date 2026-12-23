@@ -13,7 +13,7 @@ The system uses MediaPipe pose estimation to produce skeleton views for monitori
 - Analyze model behavior across lighting, occlusion, and motion regimes
 - Categorize failure modes (missed falls vs false alarms vs class confusion)
 - Align evaluation with healthcare priorities (sensitivity first)
-- Recommend concrete next experiments—not invented benchmark numbers
+- Recommend concrete next experiments, not invented benchmark numbers
 
 ## 2. System Architecture
 
@@ -45,8 +45,8 @@ Suggested workflow:
 ## 4. Failure Investigation Framework
 
 ### 4.1 Failure Categories
-- **Missed falls**: False negatives—highest patient-safety cost
-- **False alarms**: False positives—alert-fatigue risk
+- **Missed falls**: False negatives, highest patient-safety cost
+- **False alarms**: False positives, alert-fatigue risk
 - **Class confusion**: Normal vs high-risk posture mix-ups
 
 ### 4.2 Environmental Factors to Probe
@@ -62,7 +62,7 @@ Compare short, medium, and longer temporal windows when computing metrics; fall 
 
 ## 5. Healthcare-Oriented Checks
 
-Design goals for evaluation (targets you set for your deployment—not claims about this repo):
+Design goals for evaluation (targets you set for your deployment, not claims about this repo):
 - Prioritize sensitivity so real falls are less likely to be missed
 - Track false-positive rate and alert cooldown behavior for staff load
 - Measure end-to-end processing time on your hardware

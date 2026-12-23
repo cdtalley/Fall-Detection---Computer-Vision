@@ -31,7 +31,7 @@ ChartJS.register(
 )
 
 export default function Analytics() {
-  // Placeholder series for layout/demo only — not measured evaluation results.
+  // Placeholder series for layout/demo only; not measured evaluation results.
   const accuracyData = {
     labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
     datasets: [
@@ -138,7 +138,7 @@ export default function Analytics() {
             viewport={{ once: true }}
           >
             Illustrative charts and panels for the demo UI. They are not evaluated
-            detection-rate results from this repository—run{' '}
+            detection-rate results from this repository. Run{' '}
             <code className="text-primary-300">src/performance_analysis.py</code> on your labeled data for real metrics.
           </motion.p>
         </div>

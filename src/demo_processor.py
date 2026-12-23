@@ -278,7 +278,7 @@ def create_demo_video_data():
                     {'time': 20, 'status': 'normal', 'description': 'Recovery and assistance'},
                 ],
                 'metrics': {
-                    'note': 'UI demo scenario only — not evaluated detection rates',
+                    'note': 'UI demo scenario only; not evaluated detection rates',
                 }
             },
             {
@@ -293,7 +293,7 @@ def create_demo_video_data():
                     {'time': 40, 'status': 'normal', 'description': 'Emergency response'},
                 ],
                 'metrics': {
-                    'note': 'UI demo scenario only — not evaluated detection rates',
+                    'note': 'UI demo scenario only; not evaluated detection rates',
                 }
             }
         ]

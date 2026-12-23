@@ -1,6 +1,6 @@
 # Privacy-Preserving Fall Risk Detection System
 
-This project detects high-risk postures and potential falls from camera video while keeping the stored view anonymous: each frame is reduced to pose landmarks (a skeleton), not a face or raw video. From those keypoints, feature extraction and LSTM/CNN classifiers score risk, and a Streamlit dashboard can show the skeleton feed and alerts. The repo ships the CV/ML pipeline, analysis helpers, and demos; CI checks dependency hygiene and does not publish a measured fall-detection rate. Research and demonstration software—not a clinical product.
+This project detects high-risk postures and potential falls from camera video while keeping the stored view anonymous: each frame is reduced to pose landmarks (a skeleton), not a face or raw video. From those keypoints, feature extraction and LSTM/CNN classifiers score risk, and a Streamlit dashboard can show the skeleton feed and alerts. The repo ships the CV/ML pipeline, analysis helpers, and demos; CI checks dependency hygiene and does not publish a measured fall-detection rate. Research and demonstration software. Not a clinical product.
 
 ## Design goals
 

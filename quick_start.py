@@ -187,7 +187,7 @@ def main():
         print("✅ Healthcare-oriented evaluation utilities")
         print("✅ Failure-case investigation helpers")
         print("✅ Live inference and Streamlit dashboard entry points")
-        print("\nResearch/demo software—not a clinical product.")
+        print("\nResearch/demo software. Not a clinical product.")
     else:
         print("\n❌ System demonstration failed. Please check the setup.")
 

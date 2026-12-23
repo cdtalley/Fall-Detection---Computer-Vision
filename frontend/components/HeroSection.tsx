@@ -36,7 +36,7 @@ export default function HeroSection({ onStartDemo }: HeroSectionProps) {
           </h1>
           <p className="text-xl md:text-2xl text-dark-300 max-w-4xl mx-auto leading-relaxed">
             Computer vision pipeline that scores fall risk from anonymous skeleton keypoints
-            instead of storing faces or raw video—built for healthcare-oriented monitoring demos.
+            instead of storing faces or raw video. Built for healthcare-oriented monitoring demos.
           </p>
         </motion.div>
 

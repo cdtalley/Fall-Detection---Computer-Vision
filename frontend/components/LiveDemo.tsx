@@ -108,8 +108,8 @@ export default function ModelPerformance() {
             Advanced Model Analysis & Improvement
           </h2>
           <p className="text-lg text-dark-400 max-w-4xl mx-auto">
-            Demo layout for failure-case review and improvement planning. Numeric panels below are placeholders—
-            this repo does not ship a measured detection-rate table. Compute scores with{' '}
+            Demo layout for failure-case review and improvement planning. Numeric panels below are placeholders.
+            This repo does not ship a measured detection-rate table. Compute scores with{' '}
             <code className="text-primary-300">src/performance_analysis.py</code> on your labeled data.
           </p>
         </div>
@@ -196,7 +196,7 @@ export default function ModelPerformance() {
                       Classification Metrics
                     </h4>
                     <div className="space-y-3 text-sm text-dark-300">
-                      <p>Precision, recall, sensitivity, and specificity are computed when you evaluate a trained model on labeled sequences—not hard-coded in this demo.</p>
+                      <p>Precision, recall, sensitivity, and specificity are computed when you evaluate a trained model on labeled sequences. They are not hard-coded in this demo.</p>
                     </div>
                   </div>
 
@@ -479,7 +479,7 @@ export default function ModelPerformance() {
                     <h4 className="font-medium mb-2">Multi-Scale Detection</h4>
                     <p className="text-sm text-dark-400 mb-3">Detect falls at various distances and scales</p>
                     <p className="text-xs text-dark-500">
-                      Planned enhancement area—validate distance/scale robustness on your camera setup.
+                      Planned enhancement area: validate distance/scale robustness on your camera setup.
                     </p>
                   </div>
                   
