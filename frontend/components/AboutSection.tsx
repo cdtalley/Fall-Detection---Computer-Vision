@@ -14,13 +14,13 @@ export default function AboutSection() {
     {
       icon: Lock,
       title: 'Privacy-First Design',
-      description: 'Processes only skeletal keypoints, never storing or transmitting video data. Compliant with HIPAA and GDPR requirements.',
+      description: 'Processes skeletal keypoints for monitoring views instead of storing identifiable faces. Designed around data minimization; not a certified compliance product.',
       color: 'healthcare'
     },
     {
       icon: Zap,
       title: 'Real-time Processing',
-      description: 'Sub-50ms inference times with optimized LSTM/CNN hybrid architecture for immediate fall detection and alert generation.',
+      description: 'Live capture path through pose estimation and LSTM/CNN classification helpers aimed at near-real-time alerts.',
       color: 'success'
     },
     {
@@ -38,18 +38,18 @@ export default function AboutSection() {
     {
       icon: Database,
       title: 'Multi-Dataset Training',
-      description: 'Trained on UP-Fall Detection, NTU RGB+D, and Kaggle datasets for consistent performance across varied scenarios.',
+      description: 'Dataset loaders for UP-Fall, NTU RGB+D, and Kaggle fall data so you can train and evaluate on your own downloads.',
       color: 'healthcare'
     }
   ]
 
   const technicalSpecs = [
-    { label: 'Framework', value: 'TensorFlow 2.x / PyTorch' },
+    { label: 'Framework', value: 'TensorFlow 2.x' },
     { label: 'Computer Vision', value: 'OpenCV, MediaPipe' },
-    { label: 'Architecture', value: 'LSTM-CNN Hybrid' },
-    { label: 'Processing', value: 'Real-time (30 FPS)' },
+    { label: 'Architecture', value: 'LSTM / CNN helpers' },
+    { label: 'Processing', value: 'Live video capture path' },
     { label: 'Privacy', value: 'Skeleton-only processing' },
-    { label: 'Deployment', value: 'Docker, Kubernetes ready' },
+    { label: 'Dashboards', value: 'Streamlit + Next.js demo' },
   ]
 
   return (

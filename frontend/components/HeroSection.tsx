@@ -9,10 +9,10 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onStartDemo }: HeroSectionProps) {
   const stats = [
-    { label: 'Model Accuracy', value: '94.2%', icon: Brain },
-    { label: 'Privacy Preserved', value: '100%', icon: Lock },
-    { label: 'Real-time Processing', value: '<50ms', icon: Zap },
-    { label: 'Detection Rate', value: '96.8%', icon: Eye },
+    { label: 'Pose landmarks only', value: 'Privacy-first', icon: Lock },
+    { label: 'OpenCV + MediaPipe', value: 'Computer vision', icon: Brain },
+    { label: 'Stream / webcam path', value: 'Live pipeline', icon: Zap },
+    { label: 'Failure-case tooling', value: 'Investigation', icon: Eye },
   ]
 
   return (
@@ -35,8 +35,8 @@ export default function HeroSection({ onStartDemo }: HeroSectionProps) {
             <span className="text-white">Fall Detection</span>
           </h1>
           <p className="text-xl md:text-2xl text-dark-300 max-w-4xl mx-auto leading-relaxed">
-            Advanced computer vision system using pose estimation for healthcare applications. 
-            Demonstrates expertise in building production-ready AI systems with privacy-first design.
+            Computer vision pipeline that scores fall risk from anonymous skeleton keypoints
+            instead of storing faces or raw video. Built for healthcare-oriented monitoring demos.
           </p>
         </motion.div>
 
@@ -111,13 +111,16 @@ export default function HeroSection({ onStartDemo }: HeroSectionProps) {
             <TrendingUp className="w-5 h-5" />
             <span>View Model Analysis</span>
           </motion.button>
-          <motion.button
+          <motion.a
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            href="https://github.com/cdtalley/Fall-Detection---Computer-Vision"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 py-4 bg-dark-700/50 border border-dark-600 text-white font-semibold rounded-lg hover:bg-dark-700 transition-all duration-200"
           >
             View Source Code
-          </motion.button>
+          </motion.a>
         </motion.div>
 
         {/* Scroll Indicator */}

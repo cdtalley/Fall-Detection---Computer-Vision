@@ -6,22 +6,22 @@ import { Toaster } from 'react-hot-toast'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'AI FallGuard - Privacy-Preserving Fall Detection System',
-  description: 'Revolutionary AI-powered fall detection system with 94.2% accuracy and sub-second response times. HIPAA-compliant, privacy-preserving computer vision technology for healthcare.',
+  title: 'Privacy-Preserving Fall Detection System',
+  description: 'Pose-estimation fall-risk demo: skeleton keypoints instead of raw video, with live monitoring UI for healthcare-oriented computer vision.',
   keywords: 'fall detection, AI, computer vision, healthcare, privacy, MediaPipe, pose estimation',
-  authors: [{ name: 'AI FallGuard Team' }],
+  authors: [{ name: 'Drake Talley' }],
   viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
   openGraph: {
-    title: 'AI FallGuard - Privacy-Preserving Fall Detection System',
-    description: 'Revolutionary AI-powered fall detection system with 94.2% accuracy and sub-second response times.',
+    title: 'Privacy-Preserving Fall Detection System',
+    description: 'Pose-estimation fall-risk demo using anonymous skeleton keypoints and live monitoring UI.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI FallGuard - Privacy-Preserving Fall Detection System',
-    description: 'Revolutionary AI-powered fall detection system with 94.2% accuracy and sub-second response times.',
+    title: 'Privacy-Preserving Fall Detection System',
+    description: 'Pose-estimation fall-risk demo using anonymous skeleton keypoints and live monitoring UI.',
   },
 }
 

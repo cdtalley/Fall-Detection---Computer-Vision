@@ -33,10 +33,10 @@ const datasets: DatasetInfo[] = [
   },
   {
     name: 'UP-Fall Detection Dataset',
-    description: 'Real fall scenarios with depth camera data from University of Porto',
+    description: 'Multimodal fall and daily-activity data from Universidad Panamericana (wearables, ambient sensors, vision)',
     features: ['Acceleration', 'Gyroscope', 'Depth Data'],
     classes: ['Normal', 'Fall'],
-    url: 'http://www.up.pt/research/en/activity-recognition/upfall-detection-dataset',
+    url: 'https://sites.google.com/up.edu.mx/har-up/',
     available: false
   },
   {

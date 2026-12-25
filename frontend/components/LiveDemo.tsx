@@ -4,23 +4,9 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Activity, Target, TrendingUp, AlertTriangle, CheckCircle, Brain, BarChart3, Settings, Filter, Eye, LineChart } from 'lucide-react'
 
-interface ModelMetrics {
-  accuracy: number
-  precision: number
-  recall: number
-  f1Score: number
-  sensitivity: number
-  specificity: number
-  latency: number
-  throughput: number
-  falsePositiveRate: number
-  falseNegativeRate: number
-}
-
 interface FalseDetectionCase {
   id: string
   type: 'false_positive' | 'false_negative'
-  confidence: number
   timestamp: string
   scenario: string
   impact: 'high' | 'medium' | 'low'
@@ -41,70 +27,51 @@ export default function ModelPerformance() {
   const [selectedModel, setSelectedModel] = useState('lstm_cnn_hybrid')
   const [activeTab, setActiveTab] = useState('overview')
   
-  const [metrics, setMetrics] = useState<ModelMetrics>({
-    accuracy: 94.2,
-    precision: 92.8,
-    recall: 96.5,
-    f1Score: 94.6,
-    sensitivity: 96.8,
-    specificity: 91.5,
-    latency: 0.8,
-    throughput: 1250,
-    falsePositiveRate: 8.5,
-    falseNegativeRate: 3.2
-  })
-
-  const [falseDetectionCases, setFalseDetectionCases] = useState<FalseDetectionCase[]>([
+  const [falseDetectionCases] = useState<FalseDetectionCase[]>([
     {
       id: 'fp_001',
       type: 'false_positive',
-      confidence: 87.3,
-      timestamp: '2024-01-15 14:23',
-      scenario: 'Person bending down to pick up object',
+      timestamp: 'example',
+      scenario: 'Person bending down to pick up an object (common false-alarm pattern)',
       impact: 'high',
-      suggestedImprovement: 'Add temporal consistency check for fall-like movements',
+      suggestedImprovement: 'Add temporal consistency checks for fall-like descents that recover',
       features: ['rapid_descent', 'ground_proximity', 'lack_of_recovery']
     },
     {
       id: 'fn_001',
       type: 'false_negative',
-      confidence: 45.2,
-      timestamp: '2024-01-15 16:47',
-      scenario: 'Slow fall with partial occlusion',
+      timestamp: 'example',
+      scenario: 'Slow fall with partial occlusion (common miss pattern)',
       impact: 'high',
-      suggestedImprovement: 'Implement multi-frame analysis and occlusion handling',
+      suggestedImprovement: 'Add multi-frame analysis and occlusion-aware capture',
       features: ['slow_movement', 'partial_occlusion', 'low_confidence']
     }
   ])
 
-  const [modelImprovements, setModelImprovements] = useState<ModelImprovement[]>([
+  const [modelImprovements] = useState<ModelImprovement[]>([
     {
       strategy: 'Temporal Consistency Validation',
-      description: 'Implement multi-frame analysis to distinguish between falls and similar movements',
-      expectedImprovement: 'Reduce false positives by 15-20%',
-      implementation: 'Add LSTM layer with 10-frame sequence analysis',
+      description: 'Multi-frame analysis to distinguish falls from similar movements',
+      expectedImprovement: 'Fewer false alarms on bend/recover motions',
+      implementation: 'Temporal window over pose features before alerting',
       priority: 'high',
-      status: 'implemented'
+      status: 'planned'
     },
     {
-      strategy: 'Confidence Threshold Optimization',
-      description: 'Dynamic threshold adjustment based on environmental conditions',
-      expectedImprovement: 'Improve precision by 8-12%',
-      implementation: 'Bayesian optimization for threshold tuning',
+      strategy: 'Confidence Threshold Tuning',
+      description: 'Adjust decision thresholds by lighting and pose confidence',
+      expectedImprovement: 'Better precision/recall balance on your eval set',
+      implementation: 'Sweep thresholds in performance_analysis helpers',
       priority: 'high',
-      status: 'in_progress'
+      status: 'planned'
     }
   ])
 
   const models = [
-    { id: 'lstm_cnn_hybrid', name: 'LSTM-CNN Hybrid', description: 'Temporal + Spatial features' },
-    { id: 'transformer', name: 'Vision Transformer', description: 'Attention-based architecture' },
-    { id: 'efficientnet', name: 'EfficientNet-B4', description: 'Optimized for edge deployment' }
+    { id: 'lstm_cnn_hybrid', name: 'LSTM-CNN Hybrid', description: 'Temporal + spatial feature helpers in this repo' },
+    { id: 'transformer', name: 'Transformer (experimental idea)', description: 'Not implemented as a trained artifact here' },
+    { id: 'efficientnet', name: 'EfficientNet (experimental idea)', description: 'Not implemented as a trained artifact here' }
   ]
-
-  const getStatusColor = (value: number, threshold: number) => {
-    return value >= threshold ? 'text-green-400' : 'text-red-400'
-  }
 
   const getImpactColor = (impact: string) => {
     switch (impact) {
@@ -141,8 +108,9 @@ export default function ModelPerformance() {
             Advanced Model Analysis & Improvement
           </h2>
           <p className="text-lg text-dark-400 max-w-4xl mx-auto">
-            Comprehensive analysis focusing on false positive/negative detection, precision/recall optimization, 
-            and continuous model improvement strategies for healthcare applications.
+            Demo layout for failure-case review and improvement planning. Numeric panels below are placeholders.
+            This repo does not ship a measured detection-rate table. Compute scores with{' '}
+            <code className="text-primary-300">src/performance_analysis.py</code> on your labeled data.
           </p>
         </div>
 
@@ -202,129 +170,71 @@ export default function ModelPerformance() {
                   </div>
                 </div>
 
-                {/* Performance Metrics Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                   <div className="bg-dark-800 rounded-lg p-4 text-center">
-                    <div className="text-2xl font-bold text-green-400 mb-1">
-                      {metrics.accuracy}%
-                    </div>
-                    <div className="text-xs text-dark-400">Accuracy</div>
+                    <div className="text-xl font-bold text-dark-200 mb-1">n/a</div>
+                    <div className="text-xs text-dark-400">Accuracy (not measured here)</div>
                   </div>
                   <div className="bg-dark-800 rounded-lg p-4 text-center">
-                    <div className="text-2xl font-bold text-blue-400 mb-1">
-                      {metrics.f1Score}%
-                    </div>
+                    <div className="text-xl font-bold text-dark-200 mb-1">n/a</div>
                     <div className="text-xs text-dark-400">F1 Score</div>
                   </div>
                   <div className="bg-dark-800 rounded-lg p-4 text-center">
-                    <div className="text-2xl font-bold text-yellow-400 mb-1">
-                      {metrics.latency}s
-                    </div>
+                    <div className="text-xl font-bold text-dark-200 mb-1">n/a</div>
                     <div className="text-xs text-dark-400">Latency</div>
                   </div>
                   <div className="bg-dark-800 rounded-lg p-4 text-center">
-                    <div className="text-2xl font-bold text-purple-400 mb-1">
-                      {metrics.throughput}
-                    </div>
-                    <div className="text-xs text-dark-400">FPS</div>
+                    <div className="text-xl font-bold text-dark-200 mb-1">n/a</div>
+                    <div className="text-xs text-dark-400">Throughput</div>
                   </div>
                 </div>
 
-                {/* Detailed Metrics */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <h4 className="font-semibold mb-4 flex items-center gap-2">
                       <Target className="w-4 h-4" />
                       Classification Metrics
                     </h4>
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">Precision</span>
-                        <span className={`font-mono ${getStatusColor(metrics.precision, 90)}`}>
-                          {metrics.precision}%
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">Recall</span>
-                        <span className={`font-mono ${getStatusColor(metrics.recall, 90)}`}>
-                          {metrics.recall}%
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">Sensitivity</span>
-                        <span className={`font-mono ${getStatusColor(metrics.sensitivity, 90)}`}>
-                          {metrics.sensitivity}%
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">Specificity</span>
-                        <span className={`font-mono ${getStatusColor(metrics.specificity, 85)}`}>
-                          {metrics.specificity}%
-                        </span>
-                      </div>
+                    <div className="space-y-3 text-sm text-dark-300">
+                      <p>Precision, recall, sensitivity, and specificity are computed when you evaluate a trained model on labeled sequences. They are not hard-coded in this demo.</p>
                     </div>
                   </div>
 
                   <div>
                     <h4 className="font-semibold mb-4 flex items-center gap-2">
                       <Activity className="w-4 h-4" />
-                      Error Analysis
+                      Error Analysis Focus
                     </h4>
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">False Positive Rate</span>
-                        <span className="font-mono text-red-400">
-                          {metrics.falsePositiveRate}%
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">False Negative Rate</span>
-                        <span className="font-mono text-red-400">
-                          {metrics.falseNegativeRate}%
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">Alert Fatigue Risk</span>
-                        <span className="font-mono text-yellow-400">
-                          Low
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-dark-400">Missed Falls Risk</span>
-                        <span className="font-mono text-green-400">
-                          Very Low
-                        </span>
-                      </div>
+                    <div className="space-y-3 text-sm text-dark-300">
+                      <p>Review false positives (alert fatigue) and false negatives (missed falls) with the investigation helpers in <code className="text-primary-300">src/performance_analysis.py</code>.</p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Real-time Performance Panel */}
             <div className="space-y-6">
-              {/* Current Performance */}
               <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 border border-dark-600">
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-primary-400" />
-                  Real-time Performance
+                  Live Pipeline Status
                 </h3>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-dark-400">Current Accuracy</span>
-                    <span className="font-mono text-green-400">94.2%</span>
+                    <span className="text-dark-400">Evaluated accuracy</span>
+                    <span className="font-mono text-dark-200">Not shipped</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-dark-400">Inference Latency</span>
-                    <span className="font-mono text-blue-400">0.8ms</span>
+                    <span className="text-dark-400">Inference path</span>
+                    <span className="font-mono text-blue-400">OpenCV → MediaPipe → model</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-dark-400">Confidence Score</span>
-                    <span className="font-mono text-yellow-400">89.5%</span>
+                    <span className="text-dark-400">Dashboard</span>
+                    <span className="font-mono text-yellow-400">Streamlit / Next.js demo</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-dark-400">Model Status</span>
-                    <span className="font-mono text-green-400">Online</span>
+                    <span className="text-dark-400">CI coverage</span>
+                    <span className="font-mono text-green-400">Dependency hygiene tests</span>
                   </div>
                 </div>
               </div>
@@ -410,24 +320,24 @@ export default function ModelPerformance() {
             {/* Summary Cards */}
             <div className="grid md:grid-cols-4 gap-6">
               <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-dark-600">
-                <div className="text-3xl font-bold text-red-400 mb-2">12</div>
-                <div className="text-sm text-dark-400">False Positives</div>
-                <div className="text-xs text-red-400 mt-1">Last 24h</div>
+                <div className="text-lg font-bold text-red-400 mb-2">False positives</div>
+                <div className="text-sm text-dark-400">Alert-fatigue risk</div>
+                <div className="text-xs text-dark-500 mt-1">Measure on your eval set</div>
               </div>
               <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-dark-600">
-                <div className="text-3xl font-bold text-orange-400 mb-2">3</div>
-                <div className="text-sm text-dark-400">False Negatives</div>
-                <div className="text-xs text-orange-400 mt-1">Last 24h</div>
+                <div className="text-lg font-bold text-orange-400 mb-2">False negatives</div>
+                <div className="text-sm text-dark-400">Missed-fall risk</div>
+                <div className="text-xs text-dark-500 mt-1">Prioritize in healthcare eval</div>
               </div>
               <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-dark-600">
-                <div className="text-3xl font-bold text-blue-400 mb-2">8.5%</div>
-                <div className="text-sm text-dark-400">FP Rate</div>
-                <div className="text-xs text-blue-400 mt-1">Target: &lt;5%</div>
+                <div className="text-lg font-bold text-blue-400 mb-2">FP rate</div>
+                <div className="text-sm text-dark-400">Not shipped as a claim</div>
+                <div className="text-xs text-dark-500 mt-1">Set targets for your deployment</div>
               </div>
               <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-dark-600">
-                <div className="text-3xl font-bold text-green-400 mb-2">3.2%</div>
-                <div className="text-sm text-dark-400">FN Rate</div>
-                <div className="text-xs text-green-400 mt-1">Target: &lt;2%</div>
+                <div className="text-lg font-bold text-green-400 mb-2">FN rate</div>
+                <div className="text-sm text-dark-400">Not shipped as a claim</div>
+                <div className="text-xs text-dark-500 mt-1">Compute via analysis helpers</div>
               </div>
             </div>
 
@@ -470,7 +380,7 @@ export default function ModelPerformance() {
                       </div>
                       <div className="text-right">
                         <div className="text-sm text-dark-400">{case_.timestamp}</div>
-                        <div className="text-lg font-bold text-yellow-400">{case_.confidence}%</div>
+                        <div className="text-sm font-medium text-yellow-400">pattern example</div>
                       </div>
                     </div>
                     
@@ -543,20 +453,9 @@ export default function ModelPerformance() {
                   <div className="bg-dark-800 rounded-lg p-4">
                     <h4 className="font-medium mb-2">Confidence Threshold Tuning</h4>
                     <p className="text-sm text-dark-400 mb-3">Adjust decision threshold to reduce false positives</p>
-                    <div className="flex items-center gap-4">
-                      <div className="flex-1">
-                        <div className="flex justify-between text-xs text-dark-400 mb-1">
-                          <span>Current: 0.75</span>
-                          <span>Optimal: 0.82</span>
-                        </div>
-                        <div className="w-full bg-dark-700 rounded-full h-2">
-                          <div className="bg-blue-500 h-2 rounded-full" style={{ width: '75%' }}></div>
-                        </div>
-                      </div>
-                      <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm hover:bg-blue-600">
-                        Apply
-                      </button>
-                    </div>
+                    <p className="text-xs text-dark-500">
+                      Sweep decision thresholds on a validation set; do not hard-code “optimal” values without measurement.
+                    </p>
                   </div>
                   
                   <div className="bg-dark-800 rounded-lg p-4">
@@ -579,20 +478,9 @@ export default function ModelPerformance() {
                   <div className="bg-dark-800 rounded-lg p-4">
                     <h4 className="font-medium mb-2">Multi-Scale Detection</h4>
                     <p className="text-sm text-dark-400 mb-3">Detect falls at various distances and scales</p>
-                    <div className="flex items-center gap-4">
-                      <div className="flex-1">
-                        <div className="flex justify-between text-xs text-dark-400 mb-1">
-                          <span>Scales: 3</span>
-                          <span>Target: 5</span>
-                        </div>
-                        <div className="w-full bg-dark-700 rounded-full h-2">
-                          <div className="bg-green-500 h-2 rounded-full" style={{ width: '60%' }}></div>
-                        </div>
-                      </div>
-                      <button className="px-3 py-1 bg-green-500 text-white rounded text-sm hover:bg-green-600">
-                        Expand
-                      </button>
-                    </div>
+                    <p className="text-xs text-dark-500">
+                      Planned enhancement area: validate distance/scale robustness on your camera setup.
+                    </p>
                   </div>
                   
                   <div className="bg-dark-800 rounded-lg p-4">
@@ -607,34 +495,20 @@ export default function ModelPerformance() {
               </div>
             </div>
 
-            {/* Precision-Recall Curve */}
             <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 border border-dark-600">
               <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <LineChart className="w-5 h-5 text-primary-400" />
-                Precision-Recall Curve Analysis
+                Precision-Recall Analysis
               </h3>
-              <div className="h-64 bg-dark-800 rounded-lg p-4">
-                <div className="flex items-end justify-between h-full space-x-2">
-                  {[
-                    { precision: 0.85, recall: 0.92, threshold: 0.6 },
-                    { precision: 0.88, recall: 0.89, threshold: 0.7 },
-                    { precision: 0.91, recall: 0.85, threshold: 0.8 },
-                    { precision: 0.94, recall: 0.78, threshold: 0.9 },
-                    { precision: 0.96, recall: 0.65, threshold: 0.95 }
-                  ].map((point, index) => (
-                    <div key={index} className="flex flex-col items-center">
-                      <div className="text-xs text-dark-400 mb-1">{point.threshold}</div>
-                      <div 
-                        className="bg-gradient-to-t from-primary-500 to-primary-300 rounded-t w-8"
-                        style={{ height: `${point.precision * 200}px` }}
-                      ></div>
-                      <div className="text-xs text-dark-400 mt-1">
-                        P: {(point.precision * 100).toFixed(0)}%<br/>
-                        R: {(point.recall * 100).toFixed(0)}%
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="bg-dark-800 rounded-lg p-6 text-sm text-dark-300 space-y-2">
+                <p>
+                  Threshold sweeps and precision/recall curves belong to evaluations on your labeled data.
+                  This demo does not ship a measured PR curve.
+                </p>
+                <p>
+                  Use <code className="text-primary-300">src/performance_analysis.py</code> after training
+                  to compute precision, recall, sensitivity, and specificity for your split.
+                </p>
               </div>
             </div>
           </div>
